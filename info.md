@@ -24,26 +24,26 @@ objc  false
 java  true
 cylang  false
 ```
-- `\i*`: Shows target information in `r2` form
+- `:i*`: Shows target information in `r2` form
 ```java
-[0x00000000]> \i*
+[0x00000000]> :i*
 e asm.arch=arm
 e asm.bits=64
 e asm.os=linux
 ```
 
-- `.\i*`: Radare2 imports all the dynamic binary data from Frida. E.g: which architecture, endianness, pointer size, etc...
+- `.:i*`: Radare2 imports all the dynamic binary data from Frida. E.g: which architecture, endianness, pointer size, etc...
 ![imaing](https://github.com/enovella/r2frida-wiki/blob/master/img/arm_thumb.png)
 
-- `.\iE*`: Radare2 imports all the dynamic `export` data from Frida for all the dynamic libraries.
+- `.:iE*`: Radare2 imports all the dynamic `export` data from Frida for all the dynamic libraries.
 
-- `.\iE* <lib>`: Radare2 imports all the dynamic `export` data from Frida for only one specific library.
+- `.:iE* <lib>`: Radare2 imports all the dynamic `export` data from Frida for only one specific library.
 
-- `.\ii*`: Radare2 imports all the dynamic `import` data from Frida.
+- `.:ii*`: Radare2 imports all the dynamic `import` data from Frida.
 
-- `\ii <lib>`: List imports. Commonly used with the symbol `~`, which is the internal grep of `r2`.
+- `:ii <lib>`: List imports. Commonly used with the symbol `~`, which is the internal grep of `r2`.
 ```java
-[0x00000000]> \ii libssl.so~+aes
+[0x00000000]> :ii libssl.so~+aes
 0x7f9419f510 f EVP_aes_128_cbc /system/lib64/libcrypto.so
 0x7f941a2740 f EVP_aead_aes_128_cbc_sha1_ssl3 /system/lib64/libcrypto.so
 0x7f941a3314 f EVP_aead_aes_128_cbc_sha1_tls /system/lib64/libcrypto.so
@@ -59,9 +59,9 @@ e asm.os=linux
 0x7f9419f600 f EVP_has_aes_hardware /system/lib64/libcrypto.so
 ```
 
-- `\ii* <lib>`: List imports in `r2` form.
+- `:ii* <lib>`: List imports in `r2` form.
 ```java
-[0x00000000]> \ii* libssl.so~+aes
+[0x00000000]> :ii* libssl.so~+aes
 f sym.imp.EVP_aes_128_cbc = 0x7f9419f510
 f sym.imp.EVP_aead_aes_128_cbc_sha1_ssl3 = 0x7f941a2740
 f sym.imp.EVP_aead_aes_128_cbc_sha1_tls = 0x7f941a3314
@@ -77,9 +77,9 @@ f sym.imp.EVP_aead_aes_256_gcm = 0x7f9419f5c4
 f sym.imp.EVP_has_aes_hardware = 0x7f9419f600
 ```
 
-- `\il`: List libraries. Commonly used with the symbol `~`, which is the internal grep of `r2`.
+- `:il`: List libraries. Commonly used with the symbol `~`, which is the internal grep of `r2`.
 ```java
-[0x00000000]> \il~+keystore,ssl,crypto
+[0x00000000]> :il~+keystore,ssl,crypto
 0x0000007f94133000 libcrypto.so
 0x0000007f93059000 libssl.so
 0x0000007f879d8000 libjavacrypto.so
@@ -87,14 +87,14 @@ f sym.imp.EVP_has_aes_hardware = 0x7f9419f600
 0x0000007f87985000 libkeystore_binder.so
 0x0000007f5c491000 libvisacrypto.so
 ```
-- `\iE <lib>`: List exports of library(ies)
+- `:iE <lib>`: List exports of library(ies)
 ```java
-[0x00000000]> \iE
+[0x00000000]> :iE
 Do you want to print 111759 lines? (y/N) n
 ```
 Filtering by library name:
 ```java
-[0x00000000]> \iE libssl.so~AES
+[0x00000000]> :iE libssl.so~AES
 0x7f9307afb4 f SSL_CIPHER_is_AES256CBC
 0x7f9307af64 f SSL_CIPHER_is_AES
 0x7f9307af8c f SSL_CIPHER_is_AESGCM
@@ -103,7 +103,7 @@ Filtering by library name:
 ```
 Filtering by library name in `r2` form: (notice the `*`)
 ```java
-[0x00000000]> \iE* libssl.so~AES
+[0x00000000]> :iE* libssl.so~AES
 f sym.fun.SSL_CIPHER_is_AES256CBC = 0x7f9307afb4
 f sym.fun.SSL_CIPHER_is_AES = 0x7f9307af64
 f sym.fun.SSL_CIPHER_is_AESGCM = 0x7f9307af8c
@@ -111,23 +111,23 @@ f sym.fun.SSL_CIPHER_is_AES128GCM = 0x7f9307af9c
 f sym.fun.SSL_CIPHER_is_AES128CBC = 0x7f9307afa8
 ```
 
-- `\iEa (<lib>) <sym>`: Show address of export symbol
+- `:iEa (<lib>) <sym>`: Show address of export symbol
 
 ```java
-[0x00000000]> \iEa libDexHelper.so JNI_OnLoad
+[0x00000000]> :iEa libDexHelper.so JNI_OnLoad
 0xd1c2b859
 ```
 
-- `\iEa* (<lib>) <sym>`: Show address of export symbol in `r2` format
+- `:iEa* (<lib>) <sym>`: Show address of export symbol in `r2` format
 
 ```java
-[0x00000000]> \iEa* libDexHelper.so JNI_OnLoad
+[0x00000000]> :iEa* libDexHelper.so JNI_OnLoad
 f sym.JNI_OnLoad = 0xd1c2b859
 ```
-- `\isa[*] (<lib>) <sym>`:  Show address of symbol
+- `:isa[*] (<lib>) <sym>`:  Show address of symbol
 
 ```java
-[0xd5d26859]> \is libc.so~sprintf
+[0xd5d26859]> :is libc.so~sprintf
 0x0 f bionic/libc/upstream-openbsd/lib/libc/stdio/asprintf.c
 0x0 f bionic/libc/upstream-openbsd/lib/libc/stdio/vasprintf.c
 0x0 f bionic/libc/upstream-openbsd/lib/libc/stdio/vsprintf.c
@@ -140,19 +140,19 @@ f sym.JNI_OnLoad = 0xd1c2b859
 0xf5153c29 f __sprintf_chk
 0xf5155885 f sprintf
 
-[0xd5d26859]> \isa sprintf
+[0xd5d26859]> :isa sprintf
 0xf5155885
 ```
-- `\ic`: List classes
+- `:ic`: List classes
 
 ```java
-[0x00000000]> \ic
+[0x00000000]> :ic
 Do you want to print 5769 lines? (y/N) n
 ```
 Filtering by keyword (e.g package name):
 
 ```java
-[0x00000000]> \ic~+security
+[0x00000000]> :ic~+security
 android.security.net.config.TrustAnchor
 android.security.net.config.UserCertificateSource
 android.security.net.config.CertificatesEntryRef
