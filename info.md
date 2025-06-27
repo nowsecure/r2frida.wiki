@@ -12,9 +12,9 @@ isa[*] (<lib>) <sym>       Show address of symbol
 ic <class>                 List Objective-C classes or methods of <class>
 ip <protocol>              List Objective-C protocols or methods of <protocol>
 ```
-- `\i`: Shows target information
+- `:i`: Shows target information
 ```java
-[0x00000000]> \i
+[0x00000000]> :i
 arch  arm
 bits  64
 os  linux
